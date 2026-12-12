@@ -21,7 +21,7 @@ TIMEOUT="${1:-180}"
 BASE_STATUS="http://127.0.0.1:${STATUS_PORT}"
 BASE_MAIL="http://127.0.0.1:${MAILPIT_UI_PORT}"
 
-# shellcheck disable=SC2329  # invoked indirectly by trap
+# shellcheck disable=SC2317,SC2329  # invoked indirectly by trap
 cleanup() {
   echo "Restoring ticketing container..."
   docker compose start ticketing >/dev/null 2>&1 || true
