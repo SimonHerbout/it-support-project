@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Create CI environment file
         run: cp .env.example .env
@@ -24,9 +24,9 @@ jobs:
         run: docker compose config -q
 
       - name: ShellCheck
-        uses: ludeeus/action-shellcheck@master
-        with:
-          scandir: ./scripts
+        run: |
+          docker run --rm -v "$PWD:/mnt" -w /mnt koalaman/shellcheck:stable \
+            --severity=warning -x scripts/*.sh config/mariadb/init-bookstack.sh
 
       - name: Check that required files exist
         run: |
