@@ -1,0 +1,101 @@
+# ---------------------------------------------------------------------------
+# Gatus configuration - IT Support status dashboard
+#
+# Gatus checks every service from inside the Docker network. Results are
+# stored in SQLite so uptime history survives a restart.
+#
+# E-mail alerts are delivered to the local Mailpit container (bonus feature).
+# Open http://<host>:8025 to inspect the alerts. No external SMTP server is
+# required, which keeps the stack self-contained and reproducible.
+# ---------------------------------------------------------------------------
+
+storage:
+  type: sqlite
+  path: /data/gatus.db
+  maximum-number-of-results: 200
+  maximum-number-of-events: 20
+
+alerting:
+  email:
+    from: "gatus@itsupport.local"
+    host: "mailpit"
+    port: 1025
+    to: "support@itsupport.local"
+    client:
+      insecure: true
+
+ui:
+  title: "IT Support Status"
+  description: "Live status van de IT Support infrastructuur"
+  header: "IT Support Status"
+
+endpoints:
+  - name: "osTicket (ticketing)"
+    group: "IT Support"
+    url: "http://ticketing/"
+    interval: 30s
+    conditions:
+      - "[STATUS] == 200"
+    alerts:
+      - type: email
+        failure-threshold: 2
+        success-threshold: 2
+        description: "osTicket is niet bereikbaar"
+        send-on-resolved: true
+
+  - name: "BookStack (kennisbank)"
+    group: "IT Support"
+    url: "http://wiki/status"
+    interval: 30s
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY].database == true"
+      - "[BODY].cache == true"
+    alerts:
+      - type: email
+        failure-threshold: 2
+        success-threshold: 2
+        description: "BookStack is niet bereikbaar"
+        send-on-resolved: true
+
+  - name: "MariaDB (database)"
+    group: "Infrastructuur"
+    url: "tcp://db:3306"
+    interval: 30s
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: email
+        failure-threshold: 2
+        success-threshold: 2
+        description: "MariaDB accepteert geen verbindingen"
+        send-on-resolved: true
+
+  - name: "Mailpit (SMTP)"
+    group: "Infrastructuur"
+    url: "http://mailpit:8025/"
+    interval: 30s
+    conditions:
+      - "[STATUS] == 200"
+    alerts:
+      - type: email
+        failure-threshold: 2
+        success-threshold: 2
+        description: "Mailpit is niet bereikbaar"
+        send-on-resolved: true
+
+  # Example of a fictional/external service. Uncomment and adjust the URL to
+  # monitor an extra API. A deliberately failing endpoint is useful to
+  # demonstrate the red state and the e-mail alert during the video.
+  #- name: "Fictieve klanten-API"
+  #  group: "Externe diensten"
+  #  url: "https://example.invalid/health"
+  #  interval: 30s
+  #  conditions:
+  #    - "[STATUS] == 200"
+  #  alerts:
+  #    - type: email
+  #      failure-threshold: 2
+  #      success-threshold: 2
+  #      description: "Klanten-API is niet bereikbaar"
+  #      send-on-resolved: true
