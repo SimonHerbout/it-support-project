@@ -124,6 +124,16 @@ Het script:
 5. start alle containers en wacht tot ze gezond zijn;
 6. drukt de URL's en de admincredentials af.
 
+Wil je een specifiek adres gebruiken (LAN-IP, Tailscale-IP of DNS-naam), geef
+dat dan mee:
+
+```bash
+PUBLIC_HOST=100.91.165.59 ./scripts/setup.sh
+```
+
+`PUBLIC_HOST` bepaalt de links die osTicket en BookStack genereren. Gebruik
+hier **niet** `localhost` als je de stack vanaf een andere machine bezoekt.
+
 > **Andere Docker-host?** Kopieer de map (of clone de repo), zorg dat Docker
 > draait en voer opnieuw `./scripts/setup.sh` uit. De `.env` wordt lokaal
 > gegenereerd en is nooit nodig op de nieuwe host. Zie
@@ -146,11 +156,23 @@ Na `./scripts/setup.sh` (voorbeeldpoorten):
 
 | Dienst | URL | Login |
 |---|---|---|
-| osTicket (tickets) | <http://localhost:8090> | admin-e-mail + wachtwoord uit `.env` |
-| osTicket adminpaneel | <http://localhost:8090/scp/> | idem |
-| BookStack (wiki) | <http://localhost:8081> | `admin@admin.com` / `password` (eerste login) |
-| Gatus (status) | <http://localhost:8082> | geen login |
-| Mailpit (inbox) | <http://localhost:8025> | geen login |
+| osTicket (tickets) | `http://HOST:8090` | admin-e-mail + wachtwoord uit `.env` |
+| osTicket adminpaneel | `http://HOST:8090/scp/` | idem |
+| BookStack (wiki) | `http://HOST:8081` | `admin@admin.com` / `password` (eerste login) |
+| Gatus (status) | `http://HOST:8082` | geen login |
+| Mailpit (inbox) | `http://HOST:8025` | geen login |
+
+Vervang `HOST` door het IP of de DNS-naam van de machine waarop Docker draait.
+Gebruik **niet** `localhost` als je browser op een andere machine draait: dan
+verwijst `localhost` naar je eigen pc. In deze installatie is dat bijvoorbeeld
+`100.91.165.59` (Tailscale) of `192.168.0.208` (LAN). Laat de actuele URL's
+zien met:
+
+```bash
+make urls
+# of
+./scripts/urls.sh
+```
 
 De gegenereerde osTicket-credentials staan onderaan de output van
 `./scripts/setup.sh` en in `.env`:
@@ -159,9 +181,9 @@ De gegenereerde osTicket-credentials staan onderaan de output van
 grep -E 'OST_ADMIN_EMAIL|OST_ADMIN_PASSWORD' .env
 ```
 
-> `localhost` vervangen door het IP of de DNS-naam van de Docker-host wanneer
-> je van een andere machine werkt. `PUBLIC_HOST` in `.env` bepaalt de links die
-> osTicket en BookStack genereren.
+> `PUBLIC_HOST` in `.env` bepaalt de links die osTicket en BookStack genereren.
+> Pas je die aan, herstart dan `wiki` en `ticketing` met
+> `docker compose up -d wiki ticketing`.
 
 ---
 
@@ -207,6 +229,7 @@ automatisch opnieuw.
 ```bash
 make help       # overzicht van alle commando's
 make ps         # status en health van de containers
+make urls       # toon de URL's op basis van PUBLIC_HOST
 make logs       # live logs
 make test       # smoke tests (HTTP, database, Gatus, Mailpit)
 make backup     # databases + uploads + config back-uppen

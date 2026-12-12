@@ -54,7 +54,7 @@ De opdracht is geslaagd wanneer:
 | T15 | Restore | `./scripts/restore.sh <backup>` | Data terug, smoke tests groen | **PASS** |
 | T16 | Secrets niet in git | `git ls-files \| grep .env` | Alleen `.env.example` | **PASS** |
 | T17 | Herstart-bestendig | `docker compose restart` + `docker compose up -d --wait` | Containers en data komen terug | **PASS** |
-| T18 | CI-validatie | GitHub Actions workflow | Groen | **NOG NIET UITGEVOERD** (workflow aanwezig; draait na eerste push) |
+| T18 | CI-validatie | GitHub Actions workflow | Groen | **PASS** (run [49025948472](https://github.com/SimonHerbout/it-support-project/actions/runs/49025948472)) |
 
 > Een volledige hostreboot is niet uitgevoerd op de testhost. Alle containers
 > hebben `restart: unless-stopped`, dus ze komen na een reboot automatisch

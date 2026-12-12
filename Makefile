@@ -3,7 +3,7 @@ COMPOSE := docker compose
 
 .DEFAULT_GOAL := help
 
-.PHONY: help setup up down restart ps logs test backup restore reset config pull update
+.PHONY: help setup up down restart ps logs urls test backup restore reset config pull update
 
 help: ## Show this help
 	@echo "IT Support Stack"
@@ -28,6 +28,9 @@ ps: ## Show container and health status
 
 logs: ## Follow logs of all services (Ctrl+C to stop)
 	$(COMPOSE) logs -f --tail=100
+
+urls: ## Show the URLs based on PUBLIC_HOST in .env
+	./scripts/urls.sh
 
 test: ## Run the smoke tests
 	./scripts/smoke-test.sh

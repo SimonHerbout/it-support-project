@@ -1,9 +1,11 @@
 # 03 – Gebruik van de omgeving
 
 Dit hoofdstuk beschrijft de dagelijkse werking: tickets, wiki-artikels,
-bestanden, statusmonitoring en e-mail. Alle URL's gaan uit van
-`http://localhost` en de standaardpoorten. Vervang `localhost` door het IP of
-de DNS-naam van je Docker-host.
+bestanden, statusmonitoring en e-mail. Alle URL's gebruiken `HOST` en de
+standaardpoorten. Vervang `HOST` door het IP of de DNS-naam van je Docker-host.
+Gebruik niet `localhost` wanneer je browser op een andere machine draait; dan
+verwijst `localhost` naar je eigen pc. Met `make urls` zie je de actuele URL's
+uit `.env`.
 
 ## 1. Overzicht van de gebruikersrollen
 
@@ -20,7 +22,7 @@ de DNS-naam van je Docker-host.
 
 ### 2.1 Een ticket aanmaken als eindgebruiker
 
-1. Open <http://localhost:8090>.
+1. Open `http://HOST:8090`.
 2. Klik op **Open a New Ticket**.
 3. Vul **Email Address** en **Full Name** in.
 4. Kies een **Help Topic** (bijvoorbeeld *General Inquiry*).
@@ -36,7 +38,7 @@ opvolgen via **Check Ticket Status** met het e-mailadres en ticketnummer.
 
 ### 2.2 Een ticket behandelen als agent
 
-1. Open <http://localhost:8090/scp/>.
+1. Open `http://HOST:8090/scp/`.
 2. Log in met het admin-e-mailadres en wachtwoord uit `.env`:
 
    ```bash
@@ -89,7 +91,7 @@ Na de eerste login horen minstens deze stappen bij de configuratie:
 
 3. Sla op en klik op **Set as Default**.
 4. Maak een testticket aan en controleer of de bevestigingsmail in Mailpit
-   (<http://localhost:8025>) verschijnt.
+   (`http://HOST:8025`) verschijnt.
 
 Mailpit is een test-SMTP-server: mails worden opgevangen en **niet** naar het
 internet verzonden. Voor echte mail vervang je `mailpit` door een echte
@@ -99,7 +101,7 @@ SMTP-server.
 
 ### 3.1 Eerste login
 
-1. Open <http://localhost:8081>.
+1. Open `http://HOST:8081`.
 2. Log in met:
    - e-mail: `admin@admin.com`
    - wachtwoord: `password`
@@ -162,7 +164,7 @@ IT Support Knowledge Base
 
 ## 4. Gatus – statusdashboard
 
-Open <http://localhost:8082>.
+Open `http://HOST:8082`.
 
 - De dashboardpagina toont per groep de status, responstijd en uptime.
 - Klik op een endpoint voor de details en de laatste resultaten.
@@ -212,7 +214,7 @@ Het volledige scenario is geautomatiseerd in `./scripts/test-alert.sh`.
 
 ## 5. Mailpit – inbox
 
-Open <http://localhost:8025>.
+Open `http://HOST:8025`.
 
 - **Inbox**: alle opgevangen mails.
 - **Search**: filter op afzender, ontvanger of onderwerp.
