@@ -1,0 +1,7 @@
+Foutmelding printer:
+- Printer: HP LaserJet M404
+- Foutcode: 0x0000007a
+- Netwerk: bekabeld, VLAN 20
+- Laatste succesvolle print: gisteren 16:42
+
+Bijgevoegd voor IT Support.

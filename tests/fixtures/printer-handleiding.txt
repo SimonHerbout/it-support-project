@@ -1,0 +1,13 @@
+Printer werkt niet - stappenplan
+================================
+
+1. Controleer of de printer aan staat en verbonden is met het netwerk.
+2. Open de printerwachtrij en verwijder vastgelopen jobs.
+3. Herstart de printspooler:
+   Windows: net stop spooler && net start spooler
+   Linux:   sudo systemctl restart cups
+4. Test een proefpagina.
+5. Geen resultaat? Maak een ticket aan bij IT Support met het serienummer.
+
+Auteur: IT Support
+Versie: 1.0
