@@ -1,0 +1,29 @@
+# Secrets and local runtime data
+.env
+.env.*
+!.env.example
+
+# Backups may contain personal data and database dumps
+backups/
+*.sql
+*.sql.gz
+*.tar.gz
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Local override files
+compose.override.yaml
+compose.override.yml
+docker-compose.override.yml
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+
+# Python/Node tooling (not used by the stack, kept out just in case)
+node_modules/
+__pycache__/

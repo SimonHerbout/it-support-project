@@ -1,0 +1,9 @@
+.git
+.gitignore
+.github
+.env
+.env.*
+backups
+docs/images
+*.md
+tests
