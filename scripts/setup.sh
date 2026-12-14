@@ -120,6 +120,16 @@ if [[ -f .env ]]; then
   fi
   info "Using existing .env (delete it and rerun to regenerate secrets)."
 else
+  # MariaDB only applies MARIADB_* / *_DB_PASSWORD on the very first start of
+  # an empty data directory. A fresh .env next to an existing db-data volume
+  # would therefore contain passwords that the database does not know.
+  if docker volume inspect it-support_db-data >/dev/null 2>&1; then
+    fail "No .env found, but database volume 'it-support_db-data' already exists.
+The database still has the old passwords from the previous .env. Restore that
+file (or edit a copy), otherwise osTicket and BookStack fail with 'Access
+denied'. If the old secrets are gone and the data may be deleted, remove the
+stack and its volumes explicitly: docker compose down -v"
+  fi
   HOST="$(detect_host)"
   info "No .env found; generating one for host '${HOST}'."
   if [[ "$HOST" == "localhost" ]]; then

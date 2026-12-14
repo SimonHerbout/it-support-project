@@ -142,12 +142,64 @@ docker compose exec status /gatus --help 2>&1 | head
 
 ### Databasevolume bevat oude gegevens
 
-De `MARIADB_*`-variabelen werken alleen bij de eerste initialisatie. Bij
-hergebruik van een oud volume blijven oude wachtwoorden en databases bestaan.
+**Symptoom:** osTicket blijft herstarten en de logs van osTicket en BookStack
+tonen `Access denied for user 'osticket'@'172.x.x.x'` of `'bookstack'@...`.
+Dit gebeurt meestal nadat `.env` verwijderd en opnieuw gegenereerd werd terwijl
+de named volumes bleven staan.
 
-- Voor een schone start: `./scripts/reset.sh --yes` (verwijdert alle data).
-- Voor behoud van data: pas de wachtwoorden in MariaDB aan (zie
-  `docs/04-beheer-en-onderhoud.md`).
+**Oorzaak:** de `MARIADB_*`- en `*_DB_PASSWORD`-variabelen worden alleen
+gebruikt bij de eerste initialisatie van een leeg databasevolume. Het volume
+bewaart de gebruikers en hun oude wachtwoorden; een nieuwe `.env` verandert
+daar niets aan.
+
+- `setup.sh` weigert nu een nieuwe `.env` te maken zolang het volume
+  `it-support_db-data` bestaat. Herstel de vorige `.env` of pas de bestaande
+  `.env` aan.
+- Voor een schone start, alle data weg: `./scripts/reset.sh --yes`.
+- Voor behoud van data: zet de wachtwoorden in MariaDB gelijk aan `.env`. Is
+  het rootwachtwoord nog bekend:
+
+  ```bash
+  set -a; . ./.env; set +a
+  docker compose exec db mariadb -uroot -p"$DB_ROOT_PASSWORD" -e \
+    "ALTER USER 'osticket'@'%' IDENTIFIED BY '$OST_DB_PASSWORD'; \
+     ALTER USER 'bookstack'@'%' IDENTIFIED BY '$BOOKSTACK_DB_PASSWORD'; \
+     FLUSH PRIVILEGES;"
+  docker compose up -d --force-recreate ticketing wiki
+  ```
+
+- Is ook het rootwachtwoord onbekend, start MariaDB dan tijdelijk met
+  `--skip-grant-tables`:
+
+  ```bash
+  docker compose stop
+  docker run --rm -d --name itsupport-db-reset \
+    -v it-support_db-data:/var/lib/mysql \
+    mariadb:11.8.10 --skip-grant-tables --skip-networking
+  docker exec -it itsupport-db-reset mariadb -uroot
+  ```
+
+  Voer in die sessie uit (vul de waarden uit `.env` in):
+
+  ```sql
+  FLUSH PRIVILEGES;
+  ALTER USER 'root'@'localhost' IDENTIFIED BY '<DB_ROOT_PASSWORD>';
+  ALTER USER 'root'@'%' IDENTIFIED BY '<DB_ROOT_PASSWORD>';
+  ALTER USER 'osticket'@'%' IDENTIFIED BY '<OST_DB_PASSWORD>';
+  ALTER USER 'bookstack'@'%' IDENTIFIED BY '<BOOKSTACK_DB_PASSWORD>';
+  FLUSH PRIVILEGES;
+  ```
+
+  Stop daarna de tijdelijke container en start de stack opnieuw:
+
+  ```bash
+  docker stop itsupport-db-reset
+  docker compose up -d
+  ```
+
+Het osTicket-adminwachtwoord staat gehasht in de database. Een nieuwe
+`OST_ADMIN_PASSWORD` in `.env` wijzigt een bestaande login dus niet; gebruik
+het wachtwoord dat je eerder in het agentpaneel instelde.
 
 ### BookStack-volume heeft verkeerde rechten
 
