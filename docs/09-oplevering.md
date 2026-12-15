@@ -10,7 +10,10 @@ Volgens de opdracht minimaal:
 - een korte video, gedeeld met de betrokken lectoren;
 - optioneel: een git-repository.
 
-Deze repository bevat alles. De zip kan met één commando worden gemaakt.
+Deze repository bevat alle bronbestanden, scripts en Markdown-documentatie.
+Het Word-verslag (`docs/Containerized IT support oplossing.docx`) staat bewust
+niet in git (het is opgenomen in `.gitignore`), maar wordt wel in de Leho-zip
+meegeleverd.
 
 ## 2. Repository
 
@@ -69,11 +72,15 @@ zip -r it-support-project.zip it-support-project \
 ### Optie B – via git archive (alleen gecommitte bestanden)
 
 ```bash
-git archive --format=zip --output=../it-support-project.zip HEAD
+git archive --format=zip --prefix=it-support-project/ --output=../it-support-project.zip HEAD
+# Het Word-verslag is gitignored en zit niet in git archive; voeg het toe:
+(cd .. && zip it-support-project.zip \
+  "it-support-project/docs/Containerized IT support oplossing.docx")
 ```
 
 Dit is de schoonste methode: alleen bestanden die in git zitten, dus nooit
-`.env`, back-ups of lokale logs.
+`.env`, back-ups of lokale logs, plus het Word-verslag dat je er expliciet aan
+toevoegt.
 
 ### Controleer de inhoud
 
@@ -105,7 +112,8 @@ it-support-project/
 ├── docs/
 │   ├── 01-architectuur.md
 │   ├── ...
-│   └── 10-bronnen.md
+│   ├── 10-bronnen.md
+│   └── Containerized IT support oplossing.docx
 ├── tests/
 └── .github/workflows/ci.yml
 ```
@@ -123,7 +131,12 @@ it-support-project/
   - de alertmail in Mailpit;
   - herstel en persistentie.
 - Deel de video met de betrokken lectoren via Leho of een gedeelde link.
-- Test de link in een incognitovenster.
+- Test de link in een incognitovenster: de video moet zonder account of met de
+  juiste toegang speelbaar zijn. Gebruik een echte sharelink; een persoonlijke
+  OneDrive-URL met `/my?id=...` werkt niet voor de lectoren.
+- Werk na het opnemen van de video de link bij in het Word-verslag
+  (titelpagina, tabel met de videolink en het besluit) en verwijder de
+  placeholder "nog in te vullen".
 - Zet de videolink eventueel in de README of in dit document.
 
 ## 5. E-mail naar de lectoren (sjabloon)

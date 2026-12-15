@@ -64,7 +64,7 @@ services:
       OST_SECRET_SALT: ${OST_SECRET_SALT:?Run ./scripts/setup.sh to generate .env}
       OST_ADMIN_EMAIL: ${OST_ADMIN_EMAIL:-admin@itsupport.local}
       OST_ADMIN_PASSWD: ${OST_ADMIN_PASSWORD:?Run ./scripts/setup.sh to generate .env}
-      OST_HELPDESK_URL: ${OST_HELPDESK_URL:-http://${PUBLIC_HOST:-localhost}:${TICKET_PORT:-8090}}
+      OST_HELPDESK_URL: ${OST_HELPDESK_URL:-http://${PUBLIC_HOST:?Set PUBLIC_HOST in .env via ./scripts/setup.sh}:${TICKET_PORT:-8090}}
       OST_HELPDESK_ONLINE: "1"
       OST_DBTYPE: mysql
       OST_DBHOST: db
@@ -101,7 +101,7 @@ services:
       TZ: ${TZ:-Europe/Brussels}
       PUID: ${PUID:-1000}
       PGID: ${PGID:-1000}
-      APP_URL: ${BOOKSTACK_APP_URL:-http://${PUBLIC_HOST:-localhost}:${WIKI_PORT:-8081}}
+      APP_URL: ${BOOKSTACK_APP_URL:-http://${PUBLIC_HOST:?Set PUBLIC_HOST in .env via ./scripts/setup.sh}:${WIKI_PORT:-8081}}
       APP_KEY: ${BOOKSTACK_APP_KEY:?Run ./scripts/setup.sh to generate .env}
       DB_HOST: db
       DB_PORT: "3306"

@@ -14,6 +14,15 @@ en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
   ondersteunt `--dry-run`.
 - `make install-docker`.
 
+### Gewijzigd
+
+- README-versie en formulering over de start met één commando bijgewerkt.
+- Testplan aangevuld met de installer-test en de actuele groene CI-run.
+- Opleveringsinstructies verduidelijkt: het Word-verslag is gitignored en moet
+  expliciet aan de Leho-zip worden toegevoegd.
+- `compose.yaml` en `scripts/urls.sh` gebruiken geen stille `localhost`-fallback
+  meer voor `PUBLIC_HOST`; ontbreekt die waarde, dan volgt een duidelijke fout.
+
 ## [1.0.0] – 2026-12-12
 
 ### Toegevoegd

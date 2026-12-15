@@ -13,7 +13,7 @@ fi
 # shellcheck disable=SC1091
 set -a; source .env; set +a
 
-HOST="${PUBLIC_HOST:-localhost}"
+HOST="${PUBLIC_HOST:?PUBLIC_HOST ontbreekt in .env; stel het in of voer ./scripts/setup.sh opnieuw uit}"
 TICKET_PORT="${TICKET_PORT:-8090}"
 WIKI_PORT="${WIKI_PORT:-8081}"
 STATUS_PORT="${STATUS_PORT:-8082}"

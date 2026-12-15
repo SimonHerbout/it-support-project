@@ -7,8 +7,8 @@
 | Host | Linux (Raspberry Pi / ARM64) |
 | Docker Engine | 29.9.2 |
 | Docker Compose | v5.6.1 |
-| Projectversie | 1.0.0 |
-| Uitgevoerd op | 12 december 2026 |
+| Projectversie | 1.0.1 |
+| Uitgevoerd op | 12 december 2026 (aanvullend op 15 december 2026) |
 | Uitvoerder | Simon Herbout |
 
 De testen zijn herhaalbaar. Voer ze uit met:
@@ -54,11 +54,16 @@ De opdracht is geslaagd wanneer:
 | T15 | Restore | `./scripts/restore.sh <backup>` | Data terug, smoke tests groen | **PASS** |
 | T16 | Secrets niet in git | `git ls-files \| grep .env` | Alleen `.env.example` | **PASS** |
 | T17 | Herstart-bestendig | `docker compose restart` + `docker compose up -d --wait` | Containers en data komen terug | **PASS** |
-| T18 | CI-validatie | GitHub Actions workflow | Groen | **PASS** (run [49025948472](https://github.com/SimonHerbout/it-support-project/actions/runs/49025948472)) |
+| T18 | CI-validatie | GitHub Actions workflow | Groen | **PASS** (run [49583464613](https://github.com/SimonHerbout/it-support-project/actions/runs/49583464613)) |
+| T19 | Installatiescript | `./scripts/install-docker.sh --dry-run` voor Debian, Linux Mint, Kali, Fedora, Rocky, Arch, openSUSE en Alpine | Juiste pakketbeheerder en commando's, geen wijzigingen | **PASS** (15 december 2026) |
 
 > Een volledige hostreboot is niet uitgevoerd op de testhost. Alle containers
 > hebben `restart: unless-stopped`, dus ze komen na een reboot automatisch
 > terug. Test dit op de definitieve demo-host met `sudo reboot`.
+
+> Op 15 december 2026 zijn na toevoeging van `scripts/install-docker.sh` de
+> smoke tests (15 geslaagd, 0 mislukt), ShellCheck en `docker compose config -q`
+> opnieuw uitgevoerd en geslaagd.
 
 ## 4. Bewijsmateriaal
 

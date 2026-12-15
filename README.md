@@ -5,9 +5,11 @@ De stack bestaat uit vijf containers: een ticketing systeem, een knowledge base,
 een aparte database, een statusdashboard en een lokale mail catcher voor
 e-mailalerts (bonus).
 
-> **Opdracht:**Microservices / IT-supportoplossing met Docker Compose
+> **Opdracht:** Microservices / IT-supportoplossing met Docker Compose
+>
 > **Auteur:** Simon Herbout
-> **Versie:** 1.0.0 (december 2026)
+>
+> **Versie:** 1.0.1 (december 2026)
 
 ---
 
@@ -38,7 +40,8 @@ e-mailalerts (bonus).
 | Bonus: e-mailalerts | **Gatus → Mailpit** – alertmail bij een falende service, lokaal te bekijken | `status` + `mailpit` |
 | Documentatie | Deze README + `docs/` met informationele en procedurele documentatie | – |
 
-De volledige omgeving start met **één commando**. Er zijn geen handmatige
+Na het eenmalig installeren van Docker start de volledige omgeving met **één
+commando** (`./scripts/setup.sh`). Er zijn geen handmatige
 database-aanpassingen, SQL-imports of installatiewizards nodig.
 
 ---
