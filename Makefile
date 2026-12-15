@@ -3,12 +3,15 @@ COMPOSE := docker compose
 
 .DEFAULT_GOAL := help
 
-.PHONY: help setup up down restart ps logs urls test backup restore reset config pull update
+.PHONY: help install-docker setup up down restart ps logs urls test backup restore reset config pull update
 
 help: ## Show this help
 	@echo "IT Support Stack"
 	@echo
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
+
+install-docker: ## Install Docker Engine and Compose for your Linux distribution
+	./scripts/install-docker.sh
 
 setup: ## Generate .env, pull images and start the stack
 	./scripts/setup.sh

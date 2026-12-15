@@ -19,39 +19,7 @@ met elke recente Docker Engine 24+ en Compose v2.20+.
 Docker Desktop op macOS/Windows werkt ook. De bash-scripts draaien dan in
 WSL2 (Windows) of in de terminal (macOS).
 
-## 2. Docker installeren (Debian/Ubuntu)
-
-```bash
-# Officiële Docker-repository
-sudo apt-get update
-sudo apt-get install -y ca-certificates curl gnupg
-sudo install -m 0755 -d /etc/apt/keyrings
-curl -fsSL https://download.docker.com/linux/$(. /etc/os-release && echo "$ID")/gpg \
-  | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
-sudo chmod a+r /etc/apt/keyrings/docker.gpg
-
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
-https://download.docker.com/linux/$(. /etc/os-release && echo "$ID") \
-$(. /etc/os-release && echo "$VERSION_CODENAME") stable" \
-  | sudo tee /etc/apt/sources.list.d/docker.list >/dev/null
-
-sudo apt-get update
-sudo apt-get install -y docker-ce docker-ce-cli containerd.io \
-  docker-buildx-plugin docker-compose-plugin
-```
-
-Voeg je gebruiker toe aan de `docker`-groep (opnieuw inloggen daarna):
-
-```bash
-sudo usermod -aG docker "$USER"
-newgrp docker
-docker run --rm alpine:3.21.10 echo "Docker werkt"
-```
-
-> De stack heeft **geen** root nodig. Alle commando's draaien als gewone
-> gebruiker met toegang tot de Docker-socket.
-
-## 3. Project ophalen
+## 2. Project ophalen
 
 ### Optie A – via git
 
@@ -80,6 +48,49 @@ cd /opt/it-support-project
 
 Neem **nooit** de `.env` mee naar een andere host: die bevat de geheimen van
 de bronomgeving. Laat `setup.sh` een nieuwe `.env` genereren.
+
+## 3. Docker installeren (alle gangbare Linux-distributies)
+
+Het script `scripts/install-docker.sh` detecteert je distributie en gebruikt de
+bijbehorende pakketbeheerder. Het installeert de basispakketten (`git`, `curl`,
+`openssl`, `iproute2`), Docker Engine en de Docker Compose-plugin, start de
+Docker-daemon en voegt je gebruiker toe aan de `docker`-groep.
+
+```bash
+./scripts/install-docker.sh
+```
+
+| Distributie | Pakketbeheerder | Wat het script doet |
+|---|---|---|
+| Debian, Ubuntu, Raspberry Pi OS en afgeleiden | `apt-get` | Officiële Docker-repository toevoegen en `docker-ce` + `docker-compose-plugin` installeren; bij oudere afgeleiden terugvallen op `docker.io` + Compose-pakket |
+| Fedora, RHEL, CentOS, Rocky Linux, AlmaLinux | `dnf` / `yum` | Officiële Docker-repository toevoegen en `docker-ce` + `docker-compose-plugin` installeren |
+| Arch Linux, Manjaro, EndeavourOS | `pacman` | `docker` en `docker-compose` installeren |
+| openSUSE, SLES | `zypper` | `docker` en `docker-compose` installeren |
+| Alpine Linux | `apk` | `docker` en `docker-cli-compose` installeren |
+
+> **Alpine:** installeer eerst `bash` (`sudo apk add bash`), want de overige
+> scripts van het project gebruiken bash. Daarna werkt
+> `./scripts/install-docker.sh` gewoon.
+
+Wil je eerst zien wat het script gaat doen? Gebruik dan een dry-run:
+
+```bash
+./scripts/install-docker.sh --dry-run
+```
+
+Het script gebruikt `sudo` als je niet als root bent. Na de installatie sta je
+in de `docker`-groep. Activeer die wijziging met `newgrp docker` of door
+opnieuw in te loggen. Controleer daarna:
+
+```bash
+docker --version
+docker compose version
+docker run --rm alpine:3.21.10 echo "Docker werkt"
+```
+
+> De stack heeft **geen** root nodig. Alle commando's draaien als gewone
+> gebruiker met toegang tot de Docker-socket. Op macOS/Windows gebruik je
+> Docker Desktop en draai je de bash-scripts in WSL2 of een macOS-terminal.
 
 ## 4. Starten
 
@@ -226,8 +237,8 @@ docker compose up -d
 
 ## 8. Op een andere Docker-host (zo weinig mogelijk handmatig werk)
 
-1. Installeer Docker en Compose (stap 2).
-2. Kopieer of clone de repo (stap 3), **zonder** `.env`.
+1. Kopieer of clone de repo (stap 2), **zonder** `.env`.
+2. Installeer Docker en Compose met `./scripts/install-docker.sh` (stap 3).
 3. Voer `./scripts/setup.sh` uit (stap 4).
 4. Klaar. De images worden gepullt, secrets gegenereerd, databases
    geïnitialiseerd en healthchecks afgewacht.

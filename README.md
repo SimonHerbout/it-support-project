@@ -112,10 +112,21 @@ Meer details: [`docs/01-architectuur.md`](docs/01-architectuur.md).
 ```bash
 git clone https://github.com/SimonHerbout/it-support-project.git
 cd it-support-project
-./scripts/setup.sh
+./scripts/install-docker.sh   # eenmalig: Docker + Compose voor jouw distro
+./scripts/setup.sh            # .env genereren, images pullen en stack starten
 ```
 
-Het script:
+`./scripts/install-docker.sh` detecteert je distributie en gebruikt de juiste
+pakketbeheerder: `apt-get` (Debian/Ubuntu/Raspberry Pi OS), `dnf`/`yum`
+(Fedora/RHEL/Rocky/AlmaLinux), `pacman` (Arch/Manjaro), `zypper` (openSUSE)
+of `apk` (Alpine; installeer daar eerst `bash` met `sudo apk add bash`). Het
+script installeert ook `git`, `curl`, `openssl` en `iproute2`, start de
+Docker-daemon en voegt je gebruiker toe aan de `docker`-groep. Met
+`./scripts/install-docker.sh --dry-run` toon je alleen de commando's. Heb je al
+Docker en Compose? Dan sla je deze stap over. Na de groepswijziging mogelijk
+even `newgrp docker` uitvoeren of opnieuw inloggen.
+
+`./scripts/setup.sh` doet daarna het volgende:
 
 1. controleert Docker en Compose;
 2. genereert een `.env` met willekeurige wachtwoorden en een BookStack-sleutel;

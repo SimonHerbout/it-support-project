@@ -35,3 +35,4 @@ jobs:
           test -f config/gatus/config.yaml
           test -f config/mariadb/init-bookstack.sh
           test -f docs/02-installatie.md
+          test -x scripts/install-docker.sh

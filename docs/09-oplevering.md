@@ -94,6 +94,7 @@ it-support-project/
 │   ├── gatus/config.yaml
 │   └── mariadb/init-bookstack.sh
 ├── scripts/
+│   ├── install-docker.sh
 │   ├── setup.sh
 │   ├── smoke-test.sh
 │   ├── backup.sh
@@ -161,6 +162,7 @@ Simon Herbout
 
 ### Functionaliteit
 
+- [ ] `./scripts/install-docker.sh --dry-run` detecteert de juiste pakketbeheerder.
 - [ ] `./scripts/setup.sh` werkt op een schone Docker-host.
 - [ ] Vijf containers draaien en zijn healthy.
 - [ ] osTicket: ticket aanmaken, beantwoorden, sluiten.

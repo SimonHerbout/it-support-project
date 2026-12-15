@@ -17,7 +17,8 @@
 - Compose CLI: <https://docs.docker.com/compose/reference/>
 - Docker volumes: <https://docs.docker.com/storage/volumes/>
 - Healthchecks: <https://docs.docker.com/engine/reference/builder/#healthcheck>
-- Docker installeren op Debian/Ubuntu: <https://docs.docker.com/engine/install/>
+- Docker installeren per distributie: <https://docs.docker.com/engine/install/>
+- Installatiescript van het project: `scripts/install-docker.sh`
 - `no-new-privileges`: <https://docs.docker.com/engine/reference/run/#security-configuration>
 
 ## Aanbevolen lectuur
@@ -39,7 +40,7 @@ BookStack    26.09.3
 MariaDB      11.8.10
 Gatus        5.38.0
 Mailpit      1.34.1
-Alpine       3.21
+Alpine       3.21.10
 ```
 
 Controleer bij een update altijd de release notes en maak eerst een back-up.

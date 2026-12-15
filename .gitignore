@@ -27,3 +27,6 @@ docker-compose.override.yml
 # Python/Node tooling (not used by the stack, kept out just in case)
 node_modules/
 __pycache__/
+
+# Word report is delivered separately via Leho, not stored in git
+*.docx

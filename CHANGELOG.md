@@ -5,6 +5,15 @@ Alle noemenswaardige wijzigingen aan dit project.
 Het formaat is gebaseerd op [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/)
 en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [1.0.1] – 2026-12-15
+
+### Toegevoegd
+
+- `scripts/install-docker.sh`: installeert Docker Engine, Compose v2 en de
+  basispakketten via `apt-get`, `dnf`/`yum`, `pacman`, `zypper` of `apk`;
+  ondersteunt `--dry-run`.
+- `make install-docker`.
+
 ## [1.0.0] – 2026-12-12
 
 ### Toegevoegd

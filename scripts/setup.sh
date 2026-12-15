@@ -31,9 +31,9 @@ fail()  { printf "${RED}[error]${NC} %s\n" "$*" >&2; exit 1; }
 # ---------------------------------------------------------------------------
 # Prerequisites
 # ---------------------------------------------------------------------------
-command -v docker >/dev/null 2>&1 || fail "Docker is not installed. See docs/02-installatie.md."
-docker compose version >/dev/null 2>&1 || fail "Docker Compose v2 is not available. Install the compose plugin."
-docker info >/dev/null 2>&1 || fail "Cannot talk to the Docker daemon. Is Docker running and is your user in the 'docker' group?"
+command -v docker >/dev/null 2>&1 || fail "Docker is not installed. Run ./scripts/install-docker.sh (or see docs/02-installatie.md)."
+docker compose version >/dev/null 2>&1 || fail "Docker Compose v2 is not available. Run ./scripts/install-docker.sh or install the compose plugin."
+docker info >/dev/null 2>&1 || fail "Cannot talk to the Docker daemon. Is Docker running and is your user in the 'docker' group? Try: newgrp docker"
 
 # ---------------------------------------------------------------------------
 # Secrets
