@@ -9,7 +9,7 @@
 | MariaDB | `mariadb:11.8.10` | <https://mariadb.com/kb/en/documentation/> · <https://hub.docker.com/_/mariadb> |
 | Gatus | `ghcr.io/twin/gatus:v5.38.0` | <https://github.com/TwiN/gatus> |
 | Mailpit | `axllent/mailpit:v1.34.1` | <https://mailpit.axllent.org/docs/> |
-| Alpine (back-uphelper) | `alpine:3.21` | <https://hub.docker.com/_/alpine> |
+| Alpine (back-uphelper) | `alpine:3.21.10` | <https://hub.docker.com/_/alpine> |
 
 ## Docker
 

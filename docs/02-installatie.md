@@ -45,7 +45,7 @@ Voeg je gebruiker toe aan de `docker`-groep (opnieuw inloggen daarna):
 ```bash
 sudo usermod -aG docker "$USER"
 newgrp docker
-docker run --rm hello-world
+docker run --rm alpine:3.21.10 echo "Docker werkt"
 ```
 
 > De stack heeft **geen** root nodig. Alle commando's draaien als gewone

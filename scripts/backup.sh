@@ -48,7 +48,7 @@ backup_volume() {
   docker run --rm \
     -v "${volume}:/data:ro" \
     -v "$(cd "$DEST" && pwd):/backup" \
-    alpine:3.21 sh -c "tar czf /backup/${logical}.tar.gz -C /data ."
+    alpine:3.21.10 sh -c "tar czf /backup/${logical}.tar.gz -C /data ."
 }
 
 backup_volume "bookstack-config"

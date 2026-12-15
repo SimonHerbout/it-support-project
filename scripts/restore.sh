@@ -45,7 +45,7 @@ restore_volume() {
   docker run --rm \
     -v "${volume}:/data" \
     -v "$(cd "$BACKUP_DIR" && pwd):/backup:ro" \
-    alpine:3.21 sh -c "find /data -mindepth 1 -maxdepth 1 -exec rm -rf {} +; tar xzf /backup/${logical}.tar.gz -C /data"
+    alpine:3.21.10 sh -c "find /data -mindepth 1 -maxdepth 1 -exec rm -rf {} +; tar xzf /backup/${logical}.tar.gz -C /data"
 }
 
 echo "[1/4] Stopping stack..."
