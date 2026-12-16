@@ -120,9 +120,12 @@ it-support-project/
 
 ## 4. Video
 
-- Maak de video volgens [`06-demo-video.md`](06-demo-video.md).
+De demonstratievideo is opgenomen en staat online:
+[Bekijk de demonstratievideo (OneDrive)](https://studenthowest-my.sharepoint.com/personal/simon_herbout_student_howest_be/_layouts/15/stream.aspx?id=%2Fpersonal%2Fsimon%5Fherbout%5Fstudent%5Fhowest%5Fbe%2FDocuments%2FMicroServices%2FContainerized%20IT%20support%20oplossing%2Emp4&share=cQruKZrtjgc%2DSZ0sL1lmDfoVEgUDSt387SkKjh0j6mJsCFKBMQ&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E8211bd61%2Dd6a2%2D4f1e%2D9a25%2D8457ebf9b8b6)
+
+- De video volgt het draaiboek in [`06-demo-video.md`](06-demo-video.md).
 - Duur: 5–8 minuten.
-- Toon minstens:
+- Getoond worden minstens:
   - de architectuur en `compose.yaml`;
   - de vijf draaiende containers;
   - een ticket aanmaken en behandelen;
@@ -130,14 +133,12 @@ it-support-project/
   - het statusdashboard;
   - de alertmail in Mailpit;
   - herstel en persistentie.
-- Deel de video met de betrokken lectoren via Leho of een gedeelde link.
-- Test de link in een incognitovenster: de video moet zonder account of met de
-  juiste toegang speelbaar zijn. Gebruik een echte sharelink; een persoonlijke
-  OneDrive-URL met `/my?id=...` werkt niet voor de lectoren.
-- Werk na het opnemen van de video de link bij in het Word-verslag
-  (titelpagina, tabel met de videolink en het besluit) en verwijder de
-  placeholder "nog in te vullen".
-- Zet de videolink eventueel in de README of in dit document.
+- De link staat op de titelpagina van het Word-verslag, in de tabel met de
+  videolink, in de README en in dit document; de placeholder "nog in te vullen"
+  is verwijderd.
+- Test de link in een incognitovenster: de video moet met de juiste toegang
+  speelbaar zijn. Gebruik een echte sharelink; een persoonlijke OneDrive-URL
+  met `/my?id=...` werkt niet voor de lectoren.
 
 ## 5. E-mail naar de lectoren (sjabloon)
 

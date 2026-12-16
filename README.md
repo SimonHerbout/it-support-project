@@ -24,6 +24,7 @@ e-mailalerts (bonus).
 - [Beheercommando's](#beheercommando39s)
 - [Back-up en herstel](#back-up-en-herstel)
 - [Documentatie](#documentatie)
+- [Demonstratievideo](#demonstratievideo)
 - [Beveiliging](#beveiliging)
 - [Licentie](#licentie)
 
@@ -292,6 +293,20 @@ Mailpit-berichten. Details en een disaster-recovery-scenario staan in
 | [`docs/08-troubleshooting.md`](docs/08-troubleshooting.md) | Veelvoorkomende problemen en oplossingen |
 | [`docs/09-oplevering.md`](docs/09-oplevering.md) | Checklist voor de Leho-upload en de git-repo |
 | [`docs/10-bronnen.md`](docs/10-bronnen.md) | Gebruikte documentatie en image-referenties |
+
+---
+
+## Demonstratievideo
+
+De korte demonstratievideo toont de architectuur, de draaiende containers en de
+belangrijkste functionaliteit: een ticket aanmaken en behandelen, een
+wikipagina met bijlage, het statusdashboard, de alertmail in Mailpit en herstel
+en persistentie.
+
+[Bekijk de demonstratievideo (OneDrive)](https://studenthowest-my.sharepoint.com/personal/simon_herbout_student_howest_be/_layouts/15/stream.aspx?id=%2Fpersonal%2Fsimon%5Fherbout%5Fstudent%5Fhowest%5Fbe%2FDocuments%2FMicroServices%2FContainerized%20IT%20support%20oplossing%2Emp4&share=cQruKZrtjgc%2DSZ0sL1lmDfoVEgUDSt387SkKjh0j6mJsCFKBMQ&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E8211bd61%2Dd6a2%2D4f1e%2D9a25%2D8457ebf9b8b6)
+
+Het draaiboek van de opname staat in
+[`docs/06-demo-video.md`](docs/06-demo-video.md).
 
 ---
 
