@@ -150,7 +150,7 @@ Beste,
 Hierbij mijn oplevering voor de opdracht IT-supportoplossing met Docker Compose.
 
 Repository: https://github.com/SimonHerbout/it-support-project
-Video:      <link naar video>
+Video:      https://studenthowest-my.sharepoint.com/personal/simon_herbout_student_howest_be/_layouts/15/stream.aspx?id=%2Fpersonal%2Fsimon%5Fherbout%5Fstudent%5Fhowest%5Fbe%2FDocuments%2FMicroServices%2FContainerized%20IT%20support%20oplossing%2Emp4&share=cQruKZrtjgc%2DSZ0sL1lmDfoVEgUDSt387SkKjh0j6mJsCFKBMQ&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E8211bd61%2Dd6a2%2D4f1e%2D9a25%2D8457ebf9b8b6
 
 De stack bevat:
 - osTicket (ticketing)
