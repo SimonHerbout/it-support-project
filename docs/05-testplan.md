@@ -30,8 +30,10 @@ De opdracht is geslaagd wanneer:
 - [x] de stack met één commando op een andere Docker-host start;
 - [x] een README en informationele/procedurele documentatie aanwezig zijn;
 - [x] e-mailalerts als bonus werken;
-- [ ] een demonstratievideo is opgenomen en gedeeld (script staat klaar in
-  [`06-demo-video.md`](06-demo-video.md); opname gebeurt door de student).
+- [x] een demonstratievideo is opgenomen en gedeeld (link in
+  [`README.md`](../README.md#demonstratievideo) en
+  [`09-oplevering.md`](09-oplevering.md#4-video); draaiboek in
+  [`06-demo-video.md`](06-demo-video.md)).
 
 ## 3. Testgevallen
 
