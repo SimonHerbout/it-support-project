@@ -26,7 +26,6 @@ e-mailalerts (bonus).
 - [Documentatie](#documentatie)
 - [Demonstratievideo](#demonstratievideo)
 - [Beveiliging](#beveiliging)
-- [Licentie](#licentie)
 
 ---
 
